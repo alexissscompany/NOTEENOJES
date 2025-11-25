@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Ale 💜</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap');
+
+        body {
+            background-color: #E0B0FF; /* Fondo Lila */
+            background-image: radial-gradient(#D896FF 1px, transparent 1px);
+            background-size: 20px 20px;
+            font-family: 'Fredoka', sans-serif;
+            overflow: hidden; /* Para que la lluvia no cree scroll */
+            touch-action: manipulation;
+        }
+
+        .kitty-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 4px solid #D896FF;
+            box-shadow: 0 10px 25px rgba(75, 0, 130, 0.2);
+            border-radius: 25px;
+        }
+
+        .btn-yes {
+            background-color: #D896FF;
+            color: white;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .btn-no {
+            background-color: #FFB7B2;
+            color: #4B0082;
+            transition: all 0.3s ease;
+        }
+
+        /* Animación de la lluvia */
+        .kiss {
+            position: fixed;
+            top: -50px;
+            font-size: 24px;
+            animation: fall linear forwards;
+            z-index: 100;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* Animación suave para el texto */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center h-screen w-screen p-4">
+
+    <!-- Contenedor Principal -->
+    <div id="main-card" class="kitty-card p-8 flex flex-col items-center text-center max-w-md w-full relative z-10">
+        
+        <!-- Decoración Hello Kitty (SVG Inline para no depender de imágenes externas) -->
+        <div class="mb-6 text-6xl animate-bounce">
+            🐱🎀💜
+        </div>
+
+        <!-- Pregunta -->
+        <h1 id="question" class="text-3xl md:text-4xl font-bold text-purple-900 mb-8 fade-in leading-tight">
+            ¿Quieres abrazos de Ale? 🥺
+        </h1>
+
